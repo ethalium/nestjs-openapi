@@ -1,7 +1,7 @@
-import { createDecorator } from '../utils/decorator.utils';
-import { extractObject, extractString } from '../utils/type.utils';
+import { createDecorator } from '../utils/decorator.utils.js';
+import { extractObject, extractString } from '../utils/type.utils.js';
 import { ApiSchema } from '@nestjs/swagger';
-import { IOpenApiSchemaOptions } from '../interfaces/schema.interface';
+import { IOpenApiSchemaOptions } from '../interfaces/schema.interface.js';
 
 export function OASchema(options: IOpenApiSchemaOptions) : ClassDecorator & MethodDecorator;
 export function OASchema(name?: string, options?: Omit<IOpenApiSchemaOptions, 'name'>) : ClassDecorator & MethodDecorator;

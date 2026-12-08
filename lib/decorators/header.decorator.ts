@@ -1,7 +1,7 @@
-import { createDecorator } from '../utils/decorator.utils';
-import type { IOpenApiTagMetadata } from '../interfaces/common.interface';
-import { extractObject, extractString } from '../utils/type.utils';
-import type { IOpenApiHeaderMetadata, IOpenApiHeaderOptions } from '../interfaces/header.interface';
+import { createDecorator } from '../utils/decorator.utils.js';
+import type { IOpenApiTagMetadata } from '../interfaces/common.interface.js';
+import { extractObject, extractString } from '../utils/type.utils.js';
+import type { IOpenApiHeaderMetadata, IOpenApiHeaderOptions } from '../interfaces/header.interface.js';
 import { ApiHeader } from '@nestjs/swagger';
 
 export function OAHeaders(params: IOpenApiHeaderOptions): ClassDecorator & MethodDecorator {

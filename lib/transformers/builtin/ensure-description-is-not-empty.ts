@@ -1,4 +1,4 @@
-import { createOperationTransformer } from '../operation.transformer';
+import { createOperationTransformer } from '../operation.transformer.js';
 
 export const EnsureDescriptionIsNotEmpty = createOperationTransformer({
   transform: (context) => {

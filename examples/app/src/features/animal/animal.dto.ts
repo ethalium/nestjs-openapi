@@ -1,4 +1,4 @@
-import { OABooleanProperty, OAExtension, OAStringProperty, OAStringPropertyOptional } from '../../../../../lib';
+import { OABooleanProperty, OAExtension, OAStringProperty, OAStringPropertyOptional } from '../../../../../lib/index.js';
 
 export class AnimalDto {
 

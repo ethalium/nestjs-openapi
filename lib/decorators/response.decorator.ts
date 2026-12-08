@@ -1,6 +1,6 @@
-import type { IOpenApiResponseOptions, IOpenApiResponseType } from '../interfaces/common.interface';
-import { createDecorator } from '../utils/decorator.utils';
-import { extractAndResolveClassRef, extractObject } from '../utils/type.utils';
+import type { IOpenApiResponseOptions, IOpenApiResponseType } from '../interfaces/common.interface.js';
+import { createDecorator } from '../utils/decorator.utils.js';
+import { extractAndResolveClassRef, extractObject } from '../utils/type.utils.js';
 import { ApiResponse } from '@nestjs/swagger';
 import { HttpStatus } from '@nestjs/common';
 

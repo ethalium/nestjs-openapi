@@ -1,6 +1,6 @@
-import { OAController, OAGet } from '../../../lib';
-import { RbacRequires } from './main.rbac';
-import { OAOperation } from '../../../lib/decorators/operation.decorator';
+import { OAController, OAGet } from '../../../lib/index.js';
+import { RbacRequires } from './main.rbac.js';
+import { OAOperation } from '../../../lib/decorators/operation.decorator.js';
 
 @OAController('/')
 export class MainController {

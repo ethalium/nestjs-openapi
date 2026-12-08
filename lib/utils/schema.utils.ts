@@ -1,5 +1,5 @@
-import type { IOpenApiTypeRefSingle } from '../interfaces/common.interface';
-import { isClassRef, isPlainObject, isPrimitive, resolveClassRef } from './type.utils';
+import type { IOpenApiTypeRefSingle } from '../interfaces/common.interface.js';
+import { isClassRef, isPlainObject, isPrimitive, resolveClassRef } from './type.utils.js';
 import type { Type } from '@nestjs/common';
 import type { ApiResponseOptions, ReferenceObject, SchemaObject } from '@nestjs/swagger';
 import { getSchemaPath } from '@nestjs/swagger';

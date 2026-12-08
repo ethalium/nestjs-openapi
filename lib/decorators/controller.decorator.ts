@@ -1,10 +1,10 @@
-import { createDecorator } from '../utils/decorator.utils';
-import type { IOpenApiControllerOptions } from '../interfaces/controller.interface';
-import type { IOpenApiRouteLike } from '../interfaces/common.interface';
-import { extractFalse, extractObject, extractRoute } from '../utils/type.utils';
+import { createDecorator } from '../utils/decorator.utils.js';
+import type { IOpenApiControllerOptions } from '../interfaces/controller.interface.js';
+import type { IOpenApiRouteLike } from '../interfaces/common.interface.js';
+import { extractFalse, extractObject, extractRoute } from '../utils/type.utils.js';
 import { Controller } from '@nestjs/common';
-import { OARequest } from './request.decorator';
-import { OAOrigin } from './origin.decorator';
+import { OARequest } from './request.decorator.js';
+import { OAOrigin } from './origin.decorator.js';
 
 export function OAController(path: IOpenApiRouteLike, options?: Omit<IOpenApiControllerOptions, 'path'> | false): ClassDecorator;
 export function OAController(options?: IOpenApiControllerOptions): ClassDecorator;

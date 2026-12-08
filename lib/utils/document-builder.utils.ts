@@ -6,7 +6,7 @@ import type {
   ServerVariableObject,
 } from '@nestjs/swagger';
 import { DocumentBuilder } from '@nestjs/swagger';
-import type { OpenApiDocument } from '../interfaces/document.interface';
+import type { OpenApiDocument } from '../interfaces/document.interface.js';
 
 export interface IOpenApiDocumentBuilder {
   openApiVersion?: string;

@@ -4,17 +4,17 @@ import type {
   IOpenApiDocumentOverrideResponse,
   IOpenApiDocumentOverrideResponseStatus,
   OpenApiDocument,
-} from './interfaces/document.interface';
-import type { IOpenApiScannedController } from './openapi.scanner';
-import { OpenApiScanner } from './openapi.scanner';
-import type { IOpenApiTagGroupMetadata, IOpenApiTagMetadata } from './interfaces/common.interface';
-import type { ClassEntryMethod } from './utils/class.utils';
-import { createSlug, pascalCase, uniqueMergeBy } from './utils/common.utils';
+} from './interfaces/document.interface.js';
+import type { IOpenApiScannedController } from './openapi.scanner.js';
+import { OpenApiScanner } from './openapi.scanner.js';
+import type { IOpenApiTagGroupMetadata, IOpenApiTagMetadata } from './interfaces/common.interface.js';
+import type { ClassEntryMethod } from './utils/class.utils.js';
+import { createSlug, pascalCase, uniqueMergeBy } from './utils/common.utils.js';
 import type { ApiResponseOptions } from '@nestjs/swagger';
 import { getSchemaPath, OmitType } from '@nestjs/swagger';
-import { isClassRef, isPlainObject } from './utils/type.utils';
-import { generateSchemaType } from './utils/schema.utils';
-import { DECORATORS, STORES } from './openapi.constants';
+import { isClassRef, isPlainObject } from './utils/type.utils.js';
+import { generateSchemaType } from './utils/schema.utils.js';
+import { DECORATORS, STORES } from './openapi.constants.js';
 
 interface IOpenApiBuilderTagGroup extends Omit<IOpenApiTagGroupMetadata, 'tags'> {
   tags: IOpenApiTagMetadata[];

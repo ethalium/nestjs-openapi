@@ -1,5 +1,5 @@
-import { AnimalDto } from '../animal.dto';
-import { OAArrayProperty, OAEnumProperty, OATypeProperty } from '../../../../../../lib';
+import { AnimalDto } from '../animal.dto.js';
+import { OAArrayProperty, OAEnumProperty, OATypeProperty } from '../../../../../../lib/index.js';
 
 export class CatDto extends AnimalDto {
 

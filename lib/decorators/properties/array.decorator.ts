@@ -1,6 +1,6 @@
-import { extractObject, extractString } from '../../utils/type.utils';
-import type { IOpenApiPropertyOptions } from '../../interfaces/property.interface';
-import { OACreateProperty } from '../property.decorator';
+import { extractObject, extractString } from '../../utils/type.utils.js';
+import type { IOpenApiPropertyOptions } from '../../interfaces/property.interface.js';
+import { OACreateProperty } from '../property.decorator.js';
 import type { SchemaObject } from '@nestjs/swagger';
 
 export function OAArrayProperty(schema?: SchemaObject) : PropertyDecorator;

@@ -9,12 +9,12 @@
     "assets": [
       {
         "include": "../package.json",
-        "outDir": "dist/lib/package.json",
+        "outDir": "dist/lib",
         "watchAssets": true
       },
       {
         "include": "../README.md",
-        "outDir": "dist/lib/README.md",
+        "outDir": "dist/lib",
         "watchAssets": false
       }
     ]

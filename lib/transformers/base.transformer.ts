@@ -1,6 +1,6 @@
-import { IOpenApiDocumentTransformer } from './document.transformer';
-import { IOpenApiOperationTransformer } from './operation.transformer';
-import { IOpenApiOperationExtensionTransformer } from './operation-extension.transformer';
+import { IOpenApiDocumentTransformer } from './document.transformer.js';
+import { IOpenApiOperationTransformer } from './operation.transformer.js';
+import { IOpenApiOperationExtensionTransformer } from './operation-extension.transformer.js';
 
 export interface IOpenApiTransformerBase {
   readonly order?: number;

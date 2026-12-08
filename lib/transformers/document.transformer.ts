@@ -1,4 +1,4 @@
-import { combineTransformers, IOpenApiTransformer, IOpenApiTransformerBase } from './base.transformer';
+import { combineTransformers, IOpenApiTransformer, IOpenApiTransformerBase } from './base.transformer.js';
 import { OpenAPIObject } from '@nestjs/swagger';
 
 export interface IOpenApiDocumentTransformer extends IOpenApiTransformerBase {

@@ -5,8 +5,8 @@ import type {
   IOpenApiTypeRef,
   IOpenApiTypeRefList,
   IOpenApiTypeRefSingle,
-} from '../interfaces/common.interface';
-import { isFunction } from 'lodash';
+} from '../interfaces/common.interface.js';
+import lodash from 'lodash';
 
 /**
  * Checks if the provided value is null or undefined.
@@ -57,7 +57,7 @@ export function isClassRef<T = any>(value: any): value is Type<T> {
  * @return {value is IOpenApiType} Returns `true` if the value matches the type `IOpenApiType`, otherwise `false`.
  */
 export function isType(value: any): value is IOpenApiType {
-  return isClassRef(value) || isFunction(value) || Array.isArray(value) || typeof value === 'string';
+  return isClassRef(value) || lodash.isFunction(value) || Array.isArray(value) || typeof value === 'string';
 }
 
 /**

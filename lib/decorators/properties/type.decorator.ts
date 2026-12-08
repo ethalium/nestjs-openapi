@@ -1,6 +1,6 @@
-import type { IOpenApiTypeRef } from '../../interfaces/common.interface';
-import { extractString } from '../../utils/type.utils';
-import { OACreateProperty } from '../property.decorator';
+import type { IOpenApiTypeRef } from '../../interfaces/common.interface.js';
+import { extractString } from '../../utils/type.utils.js';
+import { OACreateProperty } from '../property.decorator.js';
 import type { SchemaObject } from '@nestjs/swagger';
 
 export function OATypeProperty(typeRef: IOpenApiTypeRef, schema?: Omit<SchemaObject, 'type'|'$ref'>) : PropertyDecorator;

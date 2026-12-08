@@ -1,7 +1,7 @@
-import { createDecorator } from '../utils/decorator.utils';
-import type { IOpenApiTagMetadata } from '../interfaces/common.interface';
-import { extractObject, extractString } from '../utils/type.utils';
-import type { IOpenApiQueryMetadata, IOpenApiQueryOptions } from '../interfaces/query.interface';
+import { createDecorator } from '../utils/decorator.utils.js';
+import type { IOpenApiTagMetadata } from '../interfaces/common.interface.js';
+import { extractObject, extractString } from '../utils/type.utils.js';
+import type { IOpenApiQueryMetadata, IOpenApiQueryOptions } from '../interfaces/query.interface.js';
 import { ApiQuery } from '@nestjs/swagger';
 
 export function OAQueries(params: IOpenApiQueryOptions) : ClassDecorator & MethodDecorator {

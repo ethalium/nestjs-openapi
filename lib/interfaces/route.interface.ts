@@ -1,7 +1,7 @@
-import type { IOpenApiBodyOptions } from './body.interface';
-import type { RequestMappingMetadata } from '@nestjs/common/decorators/http/request-mapping.decorator';
-import type { IOpenApiRequestOptions } from './request.interface';
-import type { IOpenApiDecoratorOptions, IOpenApiResponseOptions, IOpenApiResponseType } from './common.interface';
+import type { IOpenApiBodyOptions } from './body.interface.js';
+import type { RequestMappingMetadata } from '@nestjs/common/decorators/http/request-mapping.decorator.js';
+import type { IOpenApiRequestOptions } from './request.interface.js';
+import type { IOpenApiDecoratorOptions, IOpenApiResponseOptions, IOpenApiResponseType } from './common.interface.js';
 import type { ExternalDocumentationObject, SecurityRequirementObject, ServerObject } from '@nestjs/swagger';
 
 export interface IOpenApiRouteOptions extends IOpenApiRequestOptions, Omit<RequestMappingMetadata, 'method'>, IOpenApiDecoratorOptions {

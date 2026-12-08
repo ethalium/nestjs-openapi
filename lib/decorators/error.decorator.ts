@@ -1,7 +1,7 @@
 import { HttpStatus } from '@nestjs/common';
-import type { IOpenApiErrorOptions, IOpenApiErrorType } from '../interfaces/common.interface';
-import { createDecorator } from '../utils/decorator.utils';
-import { extractAndResolveClassRef, extractObject, extractString } from '../utils/type.utils';
+import type { IOpenApiErrorOptions, IOpenApiErrorType } from '../interfaces/common.interface.js';
+import { createDecorator } from '../utils/decorator.utils.js';
+import { extractAndResolveClassRef, extractObject, extractString } from '../utils/type.utils.js';
 import { ApiResponse } from '@nestjs/swagger';
 
 export function OAError(status: HttpStatus|number, options?: Omit<IOpenApiErrorOptions, 'status'>): ClassDecorator & MethodDecorator;

@@ -1,5 +1,5 @@
-import type { IOpenApiPropertyOptions } from '../../interfaces/property.interface';
-import { OACreateProperty } from '../property.decorator';
+import type { IOpenApiPropertyOptions } from '../../interfaces/property.interface.js';
+import { OACreateProperty } from '../property.decorator.js';
 import type { SchemaObject } from '@nestjs/swagger';
 
 export function OAObjectProperty(schema?: Omit<SchemaObject, 'type'>) : PropertyDecorator;

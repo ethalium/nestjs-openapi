@@ -1,6 +1,6 @@
-import type { IOpenApiPropertyOptions } from '../../interfaces/property.interface';
-import { OACreateProperty } from '../property.decorator';
-import { IOpenApiAllowedEnumTypes } from '../../interfaces/common.interface';
+import type { IOpenApiPropertyOptions } from '../../interfaces/property.interface.js';
+import { OACreateProperty } from '../property.decorator.js';
+import { IOpenApiAllowedEnumTypes } from '../../interfaces/common.interface.js';
 
 export function OAEnumProperty(enumRef: IOpenApiAllowedEnumTypes, options?: Omit<IOpenApiPropertyOptions, 'type'|'enum'>) : PropertyDecorator;
 export function OAEnumProperty(enumRef: IOpenApiAllowedEnumTypes, description?: string, options?: Omit<IOpenApiPropertyOptions, 'type'|'enum'|'description'>) : PropertyDecorator;

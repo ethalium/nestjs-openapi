@@ -1,39 +1,52 @@
-import { OpenAPIObject } from '@nestjs/swagger';
-import { IOpenApiDocumentOptions } from './interfaces/document.interface';
-import { convertOpenApi30To31 } from './converters/convert-30-to-31';
-import { convertOpenApi31To32 } from './converters/convert-31-to-32';
-import { isOpenApiVersion } from './utils/version.utils';
+import type { OpenApiDocument } from './interfaces/document.interface.js';
+import type { OpenAPIObject } from '@nestjs/swagger';
+import { convertOpenApi30To31 } from './converters/convert-30-to-31.js';
+import { convertOpenApi31To32 } from './converters/convert-31-to-32.js';
+import {
+  assertForwardVersion,
+  resolveOpenApiVersion,
+  type OpenApiTargetVersion,
+} from './utils/version.utils.js';
+
+export interface OpenApiConversionDiagnostic {
+  readonly code: 'typeless-nullable' | 'ambiguous-binary';
+  readonly message: string;
+  readonly path: string;
+  readonly sourceVersion: string;
+  readonly targetVersion: string;
+}
+
+export interface OpenApiConversionOptions {
+  nullableMode?: 'strict' | 'compatibility';
+  onDiagnostic?: (diagnostic: OpenApiConversionDiagnostic) => void;
+}
 
 export class OpenApiConverter {
-  convert(target: NonNullable<IOpenApiDocumentOptions['convertTo']>, document: OpenAPIObject): OpenAPIObject {
+  convert(target: OpenApiTargetVersion, document: OpenAPIObject, options?: OpenApiConversionOptions): OpenApiDocument {
+    const source = resolveOpenApiVersion(document.openapi);
+    const destination = resolveOpenApiVersion(target, 'target');
 
-    // skip if no version is defined
-    if(!document.openapi){
+    if (source.exact === destination.exact) {
       return document;
     }
 
-    // skip if target version is same as document version
-    if(isOpenApiVersion(target, document)){
-      return document;
+    assertForwardVersion(source, destination);
+
+    if (source.family === destination.family) {
+      return { ...structuredClone(document), openapi: destination.exact };
     }
 
-    // convert document
-    switch(target) {
-      case '3.1.0': {
-        document = convertOpenApi30To31(document);
-        break;
-      }
-      case '3.2.0': {
-        if(!isOpenApiVersion('3.1.0', document)){
-          document = this.convert('3.1.0', document);
-        }
-        document = convertOpenApi31To32(document);
-        break;
-      }
+    let upgraded = document;
+    if (source.family === '3.0') {
+      upgraded = convertOpenApi30To31(
+        upgraded,
+        destination.family === '3.1' ? destination.exact : '3.1.2',
+        options,
+      );
     }
-
-    // return converted document
-    return document;
-
+    if (destination.family === '3.2') {
+      upgraded = convertOpenApi31To32(upgraded, destination.exact);
+    }
+    return upgraded;
   }
 }

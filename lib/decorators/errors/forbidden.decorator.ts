@@ -1,6 +1,6 @@
-import type { IOpenApiErrorOptions, IOpenApiErrorType } from '../../interfaces/common.interface';
+import type { IOpenApiErrorOptions, IOpenApiErrorType } from '../../interfaces/common.interface.js';
 import { HttpStatus } from '@nestjs/common';
-import { OAError } from '../error.decorator';
+import { OAError } from '../error.decorator.js';
 
 
 export function OAForbidden(options?: Omit<IOpenApiErrorOptions, 'status'>) : ClassDecorator & MethodDecorator;

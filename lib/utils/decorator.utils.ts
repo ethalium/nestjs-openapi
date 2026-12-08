@@ -1,5 +1,5 @@
 import 'reflect-metadata';
-import { addMetadataItems, addMetadataUniqueItems, getMetadataDecorateArgs, setMetadata } from './metadata.utils';
+import { addMetadataItems, addMetadataUniqueItems, getMetadataDecorateArgs, setMetadata } from './metadata.utils.js';
 import { Type } from '@nestjs/common';
 
 /**

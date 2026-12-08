@@ -1,6 +1,6 @@
-import { AllDecorator, createDecorator } from '../utils/decorator.utils';
-import { IOpenApiOriginMetadata } from '../interfaces/origin.interface';
-import { DECORATORS, EXTENSIONS, STORES } from '../openapi.constants';
+import { AllDecorator, createDecorator } from '../utils/decorator.utils.js';
+import { IOpenApiOriginMetadata } from '../interfaces/origin.interface.js';
+import { DECORATORS, EXTENSIONS, STORES } from '../openapi.constants.js';
 
 let counter = 0;
 

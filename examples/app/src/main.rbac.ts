@@ -1,5 +1,5 @@
 import { applyDecorators, SetMetadata } from '@nestjs/common';
-import { createOperationExtensionTransformer, OAExtension } from '../../../lib';
+import { createOperationExtensionTransformer, OAExtension } from '../../../lib/index.js';
 
 const RbacExtension = 'x-rbac-permissions';
 

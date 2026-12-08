@@ -1,4 +1,4 @@
-import { IOpenApiAllowedEnumTypes, IOpenApiType } from './common.interface';
+import { IOpenApiAllowedEnumTypes, IOpenApiType } from './common.interface.js';
 import type { ParameterObject } from '@nestjs/swagger';
 
 export type IOpenApiQueryOptions = IOpenApiQuerySpec;

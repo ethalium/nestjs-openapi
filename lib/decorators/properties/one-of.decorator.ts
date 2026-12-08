@@ -1,10 +1,10 @@
-import type { IOpenApiPropertyOptions } from '../../interfaces/property.interface';
-import type { IOpenApiTypeRefSingle } from '../../interfaces/common.interface';
-import type { AnyDecorator } from '../../utils/decorator.utils';
+import type { IOpenApiPropertyOptions } from '../../interfaces/property.interface.js';
+import type { IOpenApiTypeRefSingle } from '../../interfaces/common.interface.js';
+import type { AnyDecorator } from '../../utils/decorator.utils.js';
 import type { SchemaObject } from '@nestjs/swagger';
 import { ApiExtraModels } from '@nestjs/swagger';
-import { OACreateProperty } from '../property.decorator';
-import { createSchemaRefs } from '../../utils/schema.utils';
+import { OACreateProperty } from '../property.decorator.js';
+import { createSchemaRefs } from '../../utils/schema.utils.js';
 
 export type IOpenApiOneOfPropertyOptions = Omit<IOpenApiPropertyOptions, 'type'|'oneOf'|'allOf'|'anyOf'>;
 

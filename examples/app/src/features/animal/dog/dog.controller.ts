@@ -1,7 +1,7 @@
-import { OAController, OAInternalServerError, OAQueryMethod } from '../../../../../../lib';
-import { OAGet } from '../../../../../../lib/decorators/routes/get.decorator';
-import { DogDto } from './dog.dto';
-import { RbacRequires } from '../../../main.rbac';
+import { OAController, OAInternalServerError, OAQueryMethod } from '../../../../../../lib/index.js';
+import { OAGet } from '../../../../../../lib/decorators/routes/get.decorator.js';
+import { DogDto } from './dog.dto.js';
+import { RbacRequires } from '../../../main.rbac.js';
 
 @RbacRequires(['animal.dog'])
 @OAController('/animals/dogs', {

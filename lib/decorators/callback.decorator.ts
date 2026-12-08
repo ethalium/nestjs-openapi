@@ -1,4 +1,4 @@
-import { IOpenApiCallbackObject } from '../interfaces/callback.interface';
+import { IOpenApiCallbackObject } from '../interfaces/callback.interface.js';
 import { applyDecorators } from '@nestjs/common';
 import { ApiCallbacks } from '@nestjs/swagger';
 

@@ -1,5 +1,5 @@
-import type { IOpenApiErrorOptions, IOpenApiErrorType } from '../../interfaces/common.interface';
-import { OAError } from '../error.decorator';
+import type { IOpenApiErrorOptions, IOpenApiErrorType } from '../../interfaces/common.interface.js';
+import { OAError } from '../error.decorator.js';
 import { HttpStatus } from '@nestjs/common';
 
 

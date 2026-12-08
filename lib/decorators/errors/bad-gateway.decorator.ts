@@ -1,6 +1,6 @@
 import { HttpStatus } from '@nestjs/common';
-import { OAError } from '../error.decorator';
-import type { IOpenApiErrorOptions, IOpenApiErrorType } from '../../interfaces/common.interface';
+import { OAError } from '../error.decorator.js';
+import type { IOpenApiErrorOptions, IOpenApiErrorType } from '../../interfaces/common.interface.js';
 
 export function OABadGateway(options?: Omit<IOpenApiErrorOptions, 'status'>) : ClassDecorator & MethodDecorator;
 export function OABadGateway(description: string, options?: Omit<IOpenApiErrorOptions, 'status'|'description'>) : ClassDecorator & MethodDecorator;

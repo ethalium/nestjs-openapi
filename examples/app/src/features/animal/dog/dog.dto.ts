@@ -1,5 +1,5 @@
-import { AnimalDto } from '../animal.dto';
-import { OAEnumProperty } from '../../../../../../lib';
+import { AnimalDto } from '../animal.dto.js';
+import { OAEnumProperty } from '../../../../../../lib/index.js';
 
 export class DogDto extends AnimalDto {
 

@@ -1,4 +1,4 @@
-import { combineTransformers, IOpenApiTransformer, IOpenApiTransformerBase } from './base.transformer';
+import { combineTransformers, IOpenApiTransformer, IOpenApiTransformerBase } from './base.transformer.js';
 import type { OperationObject, PathItemObject } from '@nestjs/swagger';
 import { OpenAPIObject } from '@nestjs/swagger';
 import { Type } from '@nestjs/common';

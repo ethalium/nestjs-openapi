@@ -1,4 +1,4 @@
-import { uniqBy } from 'lodash';
+import lodash from 'lodash';
 
 /**
  * Retrieves the metadata target based on the provided parameters.
@@ -104,7 +104,7 @@ export function addMetadataUniqueItems<T = any>(key: string | symbol, items: T[]
   const current = getMetadataItems(key, target, propertyKey);
   if(uniqueKey){
     items = [ ...current, ...items ].reverse();
-    items = uniqBy(items, uniqueKey);
+    items = lodash.uniqBy(items, uniqueKey);
   }
   return setMetadataItems(key, Array.from(new Set([ ...current, ...items ])), target, propertyKey);
 }

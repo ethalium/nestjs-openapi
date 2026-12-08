@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
-import { OATagGroup } from '../../../../../lib';
-import { CatModule } from './cat/cat.module';
-import { DogModule } from './dog/dog.module';
+import { OATagGroup } from '../../../../../lib/index.js';
+import { CatModule } from './cat/cat.module.js';
+import { DogModule } from './dog/dog.module.js';
 
 @OATagGroup('Animals', 'All endpoints about Animals.')
 @Module({

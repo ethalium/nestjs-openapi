@@ -1,6 +1,6 @@
-import { createDecorator } from '../utils/decorator.utils';
-import { IOpenApiExtensionKey, IOpenApiExtensionMetadata } from '../interfaces/extension.interface';
-import { DECORATORS, STORES } from '../openapi.constants';
+import { createDecorator } from '../utils/decorator.utils.js';
+import { IOpenApiExtensionKey, IOpenApiExtensionMetadata } from '../interfaces/extension.interface.js';
+import { DECORATORS, STORES } from '../openapi.constants.js';
 
 export function OAExtension<TProperties = any>(metadata: IOpenApiExtensionMetadata<TProperties>): ClassDecorator & MethodDecorator & PropertyDecorator;
 export function OAExtension<TProperties = any>(key: IOpenApiExtensionKey, properties?: TProperties): ClassDecorator & MethodDecorator & PropertyDecorator;

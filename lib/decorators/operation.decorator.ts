@@ -1,7 +1,7 @@
-import { createDecorator } from '../utils/decorator.utils';
+import { createDecorator } from '../utils/decorator.utils.js';
 import { ApiOperation, ApiOperationOptions } from '@nestjs/swagger';
-import { IOpenApiDecoratorOptions } from '../interfaces/common.interface';
-import { DECORATORS } from '../openapi.constants';
+import { IOpenApiDecoratorOptions } from '../interfaces/common.interface.js';
+import { DECORATORS } from '../openapi.constants.js';
 
 export function OAOperation(options: ApiOperationOptions, decoratorOptions?: IOpenApiDecoratorOptions): MethodDecorator {
   return createDecorator<ApiOperationOptions, ApiOperationOptions>({

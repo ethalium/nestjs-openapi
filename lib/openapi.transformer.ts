@@ -1,21 +1,33 @@
+import { isDocumentObject } from './converters/path-operations.js';
+import { RequestMethod } from '@nestjs/common';
 import { OpenAPIObject, OperationObject } from '@nestjs/swagger';
-import { combineTransformers, IOpenApiTransformer, IOpenApiTransformerType } from './transformers/base.transformer';
-import { IOpenApiOperationTransformContext } from './transformers/operation.transformer';
-import { IOpenApiOperationExtensionTransformContext } from './transformers/operation-extension.transformer';
-import { DECORATORS, EXTENSIONS, STORES } from './openapi.constants';
-import { MoveUnsupportedOperationsToExtension } from './transformers/builtin/move-unsupported-operations-to-extension';
-import { EnsureDescriptionIsNotEmpty } from './transformers/builtin/ensure-description-is-not-empty';
+import {
+  combineTransformers,
+  IOpenApiTransformer,
+  IOpenApiTransformerType,
+} from './transformers/base.transformer.js';
+import { IOpenApiOperationTransformContext } from './transformers/operation.transformer.js';
+import { IOpenApiOperationExtensionTransformContext } from './transformers/operation-extension.transformer.js';
+import {
+  DECORATORS,
+  EXTENSIONS,
+  OPENAPI_VERSIONS,
+  STORES,
+} from './openapi.constants.js';
+import { MoveUnsupportedOperationsToExtension } from './transformers/builtin/move-unsupported-operations-to-extension.js';
+import { EnsureDescriptionIsNotEmpty } from './transformers/builtin/ensure-description-is-not-empty.js';
 
 export class OpenApiTransformer {
   private readonly customTransformers!: IOpenApiTransformerType[];
   private readonly staticTransformers: IOpenApiTransformerType[] = [
     EnsureDescriptionIsNotEmpty,
-    MoveUnsupportedOperationsToExtension,
   ];
 
-  constructor(transformers: IOpenApiTransformer){
+  constructor(transformers: IOpenApiTransformer) {
     this.customTransformers = combineTransformers(transformers).sort(
-      (a, b) => (a.order ?? Number.POSITIVE_INFINITY) - (b.order ?? Number.POSITIVE_INFINITY)
+      (a, b) =>
+        (a.order ?? Number.POSITIVE_INFINITY) -
+        (b.order ?? Number.POSITIVE_INFINITY),
     );
   }
 
@@ -36,45 +48,76 @@ export class OpenApiTransformer {
    * @return {OpenAPIObject} - The transformed OpenAPI document.
    */
   transform(document: OpenAPIObject): OpenAPIObject {
-
     // transform document
-    const documentTransformers = this.transformers.filter(_ => _.kind === 'document');
-    for(const transformer of documentTransformers){
+    const documentTransformers = this.transformers.filter(
+      (_) => _.kind === 'document',
+    );
+    for (const transformer of documentTransformers) {
       const transformed = transformer.transform?.(document);
-      if(transformed){
+      if (transformed) {
         document = transformed;
       }
     }
 
     // transform operations
-    const operationTransformers = this.transformers.filter(_ => _.kind === 'operation');
-    for(const context of this.getOperationContexts(document)) {
-      for(const transformer of operationTransformers) {
+    const operationTransformers = this.transformers
+      .filter((transformer) => transformer.kind === 'operation')
+      .filter(
+        (transformer) => transformer !== MoveUnsupportedOperationsToExtension,
+      );
+    for (let context of this.getOperationContexts(document)) {
+      for (const transformer of operationTransformers) {
         const transformed = transformer.transform?.(context);
-        if(transformed){
-          context.pathObject[context.operation] = transformed;
+        if (transformed) {
+          const owner = context.isAdditionalOperation
+            ? context.additionalOperations
+            : context.pathObject;
+          Object.defineProperty(owner, context.operation, {
+            value: transformed,
+            writable: true,
+            enumerable: true,
+            configurable: true,
+          });
+          context = { ...context, operationObject: transformed };
         }
       }
+      MoveUnsupportedOperationsToExtension.transform?.(context);
     }
 
     // transform operation extensions
-    const operationExtensionTransformers = this.transformers.filter(_ => _.kind === 'operation-extension');
-    for(const context of this.getOperationContexts(document)) {
-      const activeTransformers = operationExtensionTransformers.filter(_ => _.extension in context.operationObject);
-      for(const transformer of activeTransformers) {
+    const operationExtensionTransformers = this.transformers.filter(
+      (_) => _.kind === 'operation-extension',
+    );
+    for (const context of this.getOperationContexts(document)) {
+      const activeTransformers = operationExtensionTransformers.filter(
+        (_) => _.extension in context.operationObject,
+      );
+      for (const transformer of activeTransformers) {
         const extensionContext: IOpenApiOperationExtensionTransformContext = {
           ...context,
-          propertiesFromController: context.originClass ? DECORATORS.SWAGGER.EXTENSIONS.get(transformer.extension, context.originClass) : undefined,
-          propertiesFromMethod: context.originPropertyDescriptor ? DECORATORS.SWAGGER.EXTENSIONS.get(transformer.extension, context.originPropertyDescriptor.value) : undefined,
+          propertiesFromController: context.originClass
+            ? DECORATORS.SWAGGER.EXTENSIONS.get(
+                transformer.extension,
+                context.originClass,
+              )
+            : undefined,
+          propertiesFromMethod: context.originPropertyDescriptor
+            ? DECORATORS.SWAGGER.EXTENSIONS.get(
+                transformer.extension,
+                context.originPropertyDescriptor.value,
+              )
+            : undefined,
           properties: context.operationObject[transformer.extension],
         };
         const transformed = transformer.transform?.(extensionContext);
-        if(transformed){
+        if (transformed) {
           context.operationObject[transformer.extension] = transformed;
         }
       }
-      for(const extension of activeTransformers.filter(_ => _.consumeExtension === false).map(_ => _.extension)) {
-        if(extension in context.operationObject) {
+      for (const extension of activeTransformers
+        .filter((_) => _.consumeExtension === false)
+        .map((_) => _.extension)) {
+        if (extension in context.operationObject) {
           delete context.operationObject[extension];
         }
       }
@@ -82,7 +125,6 @@ export class OpenApiTransformer {
 
     // return document
     return this.finalizeDocument(document);
-
   }
 
   /**
@@ -92,54 +134,89 @@ export class OpenApiTransformer {
    * @return {IOpenApiOperationTransformContext[]} An array of operation transform contexts,
    * each representing metadata and associations for API operations defined in the document.
    */
-  private getOperationContexts(document: OpenAPIObject): IOpenApiOperationTransformContext[] {
-
+  private getOperationContexts(
+    document: OpenAPIObject,
+  ): IOpenApiOperationTransformContext[] {
     // create array for final contexts
     const contexts: IOpenApiOperationTransformContext[] = [];
 
     // extract operations and additional operations
-    for(const [path, pathObject] of Object.entries(document.paths || {})) {
-
-      // create map for operations including generated and custom operations
-      const additionalOperations = pathObject[EXTENSIONS.ADDITIONAL_OPERATIONS] || {};
-      const operations = new Map<string, OperationObject>();
-
-      // find generated operations
-      Object.entries(pathObject).forEach(([operation, operationObject]) => {
-        if(operationObject && typeof operationObject === 'object' && !Array.isArray(operationObject) && EXTENSIONS.ORIGIN_KIND('controller') in operationObject){
-          operations.set(operation, operationObject);
+    for (const [path, pathObject] of Object.entries(document.paths || {})) {
+      const operations: [
+        string,
+        OperationObject,
+        Record<string, OperationObject> | undefined,
+      ][] = [];
+      for (const [operation, operationObject] of Object.entries(pathObject)) {
+        if (
+          operationObject &&
+          typeof operationObject === 'object' &&
+          !Array.isArray(operationObject) &&
+          (OPENAPI_VERSIONS['3.2.0'].allowedOperations.includes(
+            operation.toLowerCase(),
+          ) ||
+            Object.hasOwn(RequestMethod, operation.toUpperCase()) ||
+            EXTENSIONS.ORIGIN_KIND('controller') in operationObject)
+        ) {
+          operations.push([
+            operation,
+            operationObject as OperationObject,
+            undefined,
+          ]);
         }
-      });
+      }
 
-      // find custom operations
-      Object.entries(pathObject[EXTENSIONS.ADDITIONAL_OPERATIONS] || {}).forEach(([operation, operationObject]) => {
-        if(operationObject && typeof operationObject === 'object' && !Array.isArray(operationObject)){
-          operations.set(operation, operationObject as OperationObject);
+      // Keep direct fields and operation maps distinct, even if they contain the same token.
+      const extendedPath: typeof pathObject & {
+        'x-oai-additionalOperations'?: Record<string, OperationObject>;
+        additionalOperations?: Record<string, OperationObject>;
+      } = pathObject;
+      for (const map of [
+        extendedPath['x-oai-additionalOperations'],
+        extendedPath.additionalOperations,
+      ]) {
+        if (!map || typeof map !== 'object' || Array.isArray(map)) continue;
+        for (const [operation, operationObject] of Object.entries(map)) {
+          if (
+            operationObject &&
+            typeof operationObject === 'object' &&
+            !Array.isArray(operationObject)
+          ) {
+            operations.push([operation, operationObject, map]);
+          }
         }
-      });
+      }
 
-      // create contexts for operations
-      Array.from(operations.entries()).forEach(([operation, operationObject]) => {
-        const originClass = STORES.ORIGINS.get(operationObject[EXTENSIONS.ORIGIN_KIND('controller')] ?? -1)?.classType || null;
-        const originPropertyDescriptor = STORES.ORIGINS.get(operationObject[EXTENSIONS.ORIGIN_KIND('route')] ?? -1)?.propertyDescriptor || null;
+      operations.forEach(([operation, operationObject, operationMap]) => {
+        const operationData: unknown = operationObject;
+        const origin = (kind: 'controller' | 'route') => {
+          if (!isDocumentObject(operationData)) return undefined;
+          const id = operationData[EXTENSIONS.ORIGIN_KIND(kind)];
+          return typeof id === 'number' ? STORES.ORIGINS.get(id) : undefined;
+        };
+        const originClass = origin('controller')?.classType ?? null;
+        const originPropertyDescriptor =
+          origin('route')?.propertyDescriptor ?? null;
         contexts.push({
           document: document,
           path: path,
           pathObject: pathObject,
           operation: operation,
           operationObject: operationObject,
-          isAdditionalOperation: (operation in additionalOperations),
-          additionalOperations: additionalOperations,
+          isAdditionalOperation: operationMap !== undefined,
+          additionalOperations:
+            operationMap ??
+            extendedPath['x-oai-additionalOperations'] ??
+            extendedPath.additionalOperations ??
+            {},
           originClass: originClass,
           originPropertyDescriptor: originPropertyDescriptor,
         });
       });
-
     }
 
     // return found contexts
     return contexts;
-
   }
 
   /**
@@ -150,49 +227,22 @@ export class OpenApiTransformer {
    * @return {OpenAPIObject} The finalized OpenAPI document after modifications.
    */
   private finalizeDocument(document: OpenAPIObject): OpenAPIObject {
-    document = this.removeOriginKinds(document);
+    this.removeOriginKinds(document);
     return document;
   }
 
-  /**
-   * Removes properties from the provided object whose keys are considered "origin kinds".
-   * An "origin kind" is defined based on matching the `EXTENSIONS.ORIGIN_KIND()` value.
-   * The removal process is recursive and applies to nested objects and arrays.
-   *
-   * @param {T} obj The object from which origin kinds should be removed.
-   * @return {T} The modified object with all origin kinds removed.
-   */
-  private removeOriginKinds<T extends object>(obj: T): T {
-    for(const [key, value] of Object.entries(obj)){
-
-      // remove key if it is an origin kind
-      if(key.startsWith(EXTENSIONS.ORIGIN_KIND())){
-        delete obj[key];
-        continue;
+  /** Removes internal generator metadata before returning the document. */
+  private removeOriginKinds(value: unknown): void {
+    if (Array.isArray(value)) {
+      value.forEach((item: unknown) => this.removeOriginKinds(item));
+    } else if (isDocumentObject(value)) {
+      for (const [key, child] of Object.entries(value)) {
+        if (key.startsWith(EXTENSIONS.ORIGIN_KIND())) {
+          delete value[key];
+        } else {
+          this.removeOriginKinds(child);
+        }
       }
-
-      // skip execution if value is falsy
-      if(!value){
-        continue;
-      }
-
-      // remove origin kinds from object
-      if(typeof value === 'object' && !Array.isArray(value)){
-        obj[key] = this.removeOriginKinds(value);
-      }
-
-      // remove origin kinds from array
-      if(Array.isArray(value)){
-        obj[key] = value.map((item) => {
-          if(item && typeof item === 'object'){
-            return this.removeOriginKinds(item);
-          }
-          return item;
-        });
-      }
-
     }
-    return obj;
   }
-
 }

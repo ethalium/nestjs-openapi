@@ -1,6 +1,6 @@
-import { combineTransformers, IOpenApiTransformer, IOpenApiTransformerBase } from './base.transformer';
-import { IOpenApiOperationTransformContext } from './operation.transformer';
-import { IOpenApiExtensionKey } from '../interfaces/extension.interface';
+import { combineTransformers, IOpenApiTransformer, IOpenApiTransformerBase } from './base.transformer.js';
+import { IOpenApiOperationTransformContext } from './operation.transformer.js';
+import { IOpenApiExtensionKey } from '../interfaces/extension.interface.js';
 
 export interface IOpenApiOperationExtensionTransformer<TProperties = unknown, TPropertiesTransformed = TProperties> extends IOpenApiTransformerBase {
 

@@ -1,11 +1,25 @@
-import type { OpenAPIObject, SwaggerDocumentOptions, TagObject } from '@nestjs/swagger';
-import type { IOpenApiStatus, IOpenApiTagGroupMetadata, IOpenApiTypeRefSingle } from './common.interface';
+import type {
+  ComponentsObject,
+  MediaTypeObject,
+  OpenAPIObject,
+  OperationObject,
+  PathItemObject,
+  ReferenceObject,
+  SwaggerDocumentOptions,
+  TagObject,
+} from '@nestjs/swagger';
+import type {
+  IOpenApiStatus,
+  IOpenApiTagGroupMetadata,
+  IOpenApiTypeRefSingle,
+} from './common.interface.js';
 import type { Type } from '@nestjs/common';
-import type { IOpenApiTransformer } from '../transformers/base.transformer';
-import { IOpenApiExtensionKey } from './extension.interface';
+import type { OpenApiConversionOptions } from '../openapi.converter.js';
+import type { OpenApiTargetVersion } from '../utils/version.utils.js';
+import type { IOpenApiTransformer } from '../transformers/base.transformer.js';
+import { IOpenApiExtensionKey } from './extension.interface.js';
 
 export interface IOpenApiDocumentOptions extends SwaggerDocumentOptions {
-
   /**
    * Specifies the target format for converting OpenAPI documents.
    * This property defines the intended output type that the OpenAPI
@@ -14,7 +28,12 @@ export interface IOpenApiDocumentOptions extends SwaggerDocumentOptions {
    * The value assigned to `convertTo` must be compatible with the
    * acceptable targets supported by the OpenAPI conversion utility.
    */
-  convertTo?: '3.1.0' | '3.2.0';
+  convertTo?: OpenApiTargetVersion;
+
+  /**
+   * Optional settings for schema conversion and diagnostics.
+   */
+  conversionOptions?: OpenApiConversionOptions;
 
   /**
    * Indicates whether the tags in a tag group should be unique.
@@ -42,7 +61,7 @@ export interface IOpenApiDocumentOptions extends SwaggerDocumentOptions {
    *
    * @default false
    */
-  tagGroupUngrouped?: boolean|string|Omit<IOpenApiTagGroupMetadata, 'tags'>;
+  tagGroupUngrouped?: boolean | string | Omit<IOpenApiTagGroupMetadata, 'tags'>;
 
   /**
    * Represents optional response overrides that can be applied to refine or replace
@@ -75,7 +94,8 @@ export interface IOpenApiDocumentOptions extends SwaggerDocumentOptions {
    *
    * @default true
    */
-  responseOverrideModelNameFactory?: boolean | ((overrideName: string, responseType: string) => string);
+  responseOverrideModelNameFactory?:
+    boolean | ((overrideName: string, responseType: string) => string);
 
   /**
    * An optional array of transformers that implement the `IOpenApiTransformer` interface.
@@ -89,10 +109,14 @@ export interface IOpenApiDocumentOptions extends SwaggerDocumentOptions {
    */
   defaultOperationExtensions?: Record<IOpenApiExtensionKey, any>;
   defaultPropertyExtensions?: Record<IOpenApiExtensionKey, any>;
-
 }
 
-export type IOpenApiDocumentOverrideResponses = Partial<Record<IOpenApiDocumentOverrideResponseStatus, IOpenApiDocumentOverrideResponseValue>>;
+export type IOpenApiDocumentOverrideResponses = Partial<
+  Record<
+    IOpenApiDocumentOverrideResponseStatus,
+    IOpenApiDocumentOverrideResponseValue
+  >
+>;
 
 export type IOpenApiDocumentOverrideResponseStatus =
   | 'default' // every status
@@ -104,14 +128,34 @@ export type IOpenApiDocumentOverrideResponseStatus =
   | 'serverError' // 5XX
   | IOpenApiStatus;
 
-export type IOpenApiDocumentOverrideResponseValue = IOpenApiTypeRefSingle | [Type, string] | IOpenApiDocumentOverrideResponse;
+export type IOpenApiDocumentOverrideResponseValue =
+  IOpenApiTypeRefSingle | [Type, string] | IOpenApiDocumentOverrideResponse;
 
 export interface IOpenApiDocumentOverrideResponse {
   type: Type;
   subKey?: string;
 }
 
+/**
+ * Path Item fields supported by this package in addition to Swagger's base type.
+ * Their presence depends on the document's OpenAPI version.
+ */
+export interface OpenApiPathItem extends PathItemObject {
+  query?: OperationObject;
+  additionalOperations?: Record<string, OperationObject>;
+  'x-oai-additionalOperations'?: Record<string, OperationObject>;
+}
+
+export interface OpenApiComponents extends ComponentsObject {
+  pathItems?: Record<string, OpenApiPathItem | ReferenceObject>;
+  mediaTypes?: Record<string, MediaTypeObject | ReferenceObject>;
+}
+
 export interface OpenApiDocument extends Omit<OpenAPIObject, 'tags'> {
+  paths: Record<string, OpenApiPathItem>;
+  webhooks?: Record<string, OpenApiPathItem>;
+  components?: OpenApiComponents;
+  jsonSchemaDialect?: string;
   tags?: OpenApiDocumentTag[];
   'x-tagGroups'?: OpenApiDocumentTagGroup[];
 }

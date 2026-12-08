@@ -1,7 +1,7 @@
-import { createDecorator } from '../utils/decorator.utils';
-import type { IOpenApiTagMetadata } from '../interfaces/common.interface';
-import { extractObject, extractString } from '../utils/type.utils';
-import type { IOpenApiParamMetadata, IOpenApiParamOptions } from '../interfaces/param.interface';
+import { createDecorator } from '../utils/decorator.utils.js';
+import type { IOpenApiTagMetadata } from '../interfaces/common.interface.js';
+import { extractObject, extractString } from '../utils/type.utils.js';
+import type { IOpenApiParamMetadata, IOpenApiParamOptions } from '../interfaces/param.interface.js';
 import { ApiParam } from '@nestjs/swagger';
 
 export function OAParams(params: IOpenApiParamOptions) : ClassDecorator & MethodDecorator {

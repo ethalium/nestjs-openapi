@@ -1,13 +1,13 @@
-import type { IOpenApiRequestOptions } from '../interfaces/request.interface';
-import { createDecorator } from '../utils/decorator.utils';
+import type { IOpenApiRequestOptions } from '../interfaces/request.interface.js';
+import { createDecorator } from '../utils/decorator.utils.js';
 import { ApiExcludeController, ApiExcludeEndpoint } from '@nestjs/swagger';
-import { OAParams } from './param.decorator';
-import { OATag } from './tag.decorator';
-import { OATagGroup } from './tag-group.decorator';
-import { OAHeaders } from './header.decorator';
-import { OAQueries } from './query.decorator';
-import { IOpenApiExtensionMetadata } from '../interfaces/extension.interface';
-import { OAExtension } from './extension.decorator';
+import { OAParams } from './param.decorator.js';
+import { OATag } from './tag.decorator.js';
+import { OATagGroup } from './tag-group.decorator.js';
+import { OAHeaders } from './header.decorator.js';
+import { OAQueries } from './query.decorator.js';
+import { IOpenApiExtensionMetadata } from '../interfaces/extension.interface.js';
+import { OAExtension } from './extension.decorator.js';
 
 /** @internal */
 export function OARequest(type: 'route'|'controller', options: IOpenApiRequestOptions): ClassDecorator & MethodDecorator {

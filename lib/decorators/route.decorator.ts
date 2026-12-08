@@ -1,13 +1,13 @@
-import { createDecorator } from '../utils/decorator.utils';
-import type { IOpenApiRouteLike } from '../interfaces/common.interface';
-import { extractFalse, extractObject, extractRoute } from '../utils/type.utils';
+import { createDecorator } from '../utils/decorator.utils.js';
+import type { IOpenApiRouteLike } from '../interfaces/common.interface.js';
+import { extractFalse, extractObject, extractRoute } from '../utils/type.utils.js';
 import { RequestMapping, RequestMethod } from '@nestjs/common';
-import type { IOpenApiRouteOptions } from '../interfaces/route.interface';
-import { OACreatedResponse, OAOkResponse } from './response.decorator';
-import { OABody } from './body.decorator';
-import { OARequest } from './request.decorator';
-import { OAOrigin } from './origin.decorator';
-import { OAOperation } from './operation.decorator';
+import type { IOpenApiRouteOptions } from '../interfaces/route.interface.js';
+import { OACreatedResponse, OAOkResponse } from './response.decorator.js';
+import { OABody } from './body.decorator.js';
+import { OARequest } from './request.decorator.js';
+import { OAOrigin } from './origin.decorator.js';
+import { OAOperation } from './operation.decorator.js';
 
 export function OARoute(method: RequestMethod, path: IOpenApiRouteLike, options?: Omit<IOpenApiRouteOptions, 'path'> | false): MethodDecorator;
 export function OARoute(method: RequestMethod, options?: IOpenApiRouteOptions): MethodDecorator;

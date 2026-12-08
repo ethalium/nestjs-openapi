@@ -1,8 +1,8 @@
-import type { IOpenApiTagGroups, IOpenApiTags } from './common.interface';
-import type { IOpenApiHeaderOptions } from './header.interface';
-import type { IOpenApiQueryOptions } from './query.interface';
-import type { IOpenApiParamOptions } from './param.interface';
-import { IOpenApiExtensionMetadata } from './extension.interface';
+import type { IOpenApiTagGroups, IOpenApiTags } from './common.interface.js';
+import type { IOpenApiHeaderOptions } from './header.interface.js';
+import type { IOpenApiQueryOptions } from './query.interface.js';
+import type { IOpenApiParamOptions } from './param.interface.js';
+import { IOpenApiExtensionMetadata } from './extension.interface.js';
 
 export interface IOpenApiRequestOptions {
 

@@ -1,12 +1,11 @@
 import type { INestApplication, Type } from '@nestjs/common';
-import { NestContainer } from '@nestjs/core';
-import { Module } from '@nestjs/core/injector/module';
-import { ModulesContainer } from '@nestjs/core/injector/modules-container';
-import type { Controller } from '@nestjs/common/interfaces';
-import { InstanceWrapper } from '@nestjs/core/injector/instance-wrapper';
-import { isClassRef } from './utils/type.utils';
-import type { ClassEntryMethod, ClassEntryProperty } from './utils/class.utils';
-import { getAllClassEntries } from './utils/class.utils';
+import type { NestContainer, ModulesContainer } from '@nestjs/core';
+import type { Module } from '@nestjs/core/injector/module.js';
+import type { Controller } from '@nestjs/common/interfaces/index.js';
+import type { InstanceWrapper } from '@nestjs/core/injector/instance-wrapper.js';
+import { isClassRef } from './utils/type.utils.js';
+import type { ClassEntryMethod, ClassEntryProperty } from './utils/class.utils.js';
+import { getAllClassEntries } from './utils/class.utils.js';
 
 export interface IOpenApiScannedModule {
   id: string;
@@ -32,7 +31,6 @@ export interface IOpenApiScannedProperties {
 }
 
 export class OpenApiScanner {
-
   constructor(
     private readonly app: INestApplication,
   ){}

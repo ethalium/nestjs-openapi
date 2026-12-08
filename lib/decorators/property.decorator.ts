@@ -1,10 +1,10 @@
-import { createPropertyDecorator } from '../utils/decorator.utils';
-import type { IOpenApiPropertyOptions } from '../interfaces/property.interface';
-import { extractObject, extractString } from '../utils/type.utils';
+import { createPropertyDecorator } from '../utils/decorator.utils.js';
+import type { IOpenApiPropertyOptions } from '../interfaces/property.interface.js';
+import { extractObject, extractString } from '../utils/type.utils.js';
 import { ApiProperty } from '@nestjs/swagger';
 import { Exclude, Expose } from 'class-transformer';
-import { STORES } from '../openapi.constants';
-import { OAOrigin } from './origin.decorator';
+import { STORES } from '../openapi.constants.js';
+import { OAOrigin } from './origin.decorator.js';
 
 export function OAProperty(options?: IOpenApiPropertyOptions): PropertyDecorator {
   return OACreateProperty({

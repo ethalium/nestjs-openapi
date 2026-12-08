@@ -1,5 +1,5 @@
-import type { IOpenApiPropertyOptions } from '../../interfaces/property.interface';
-import { OACreateProperty } from '../property.decorator';
+import type { IOpenApiPropertyOptions } from '../../interfaces/property.interface.js';
+import { OACreateProperty } from '../property.decorator.js';
 
 export function OABooleanProperty(options?: Omit<IOpenApiPropertyOptions, 'type'>) : PropertyDecorator;
 export function OABooleanProperty(description?: string, options?: Omit<IOpenApiPropertyOptions, 'type'|'description'>) : PropertyDecorator;

@@ -1,50 +1,70 @@
 import type { OpenAPIObject } from '@nestjs/swagger';
-import { OPENAPI_VERSIONS } from '../openapi.constants';
+import { OPENAPI_VERSIONS, type OpenApiVersion } from '../openapi.constants.js';
+
+export type OpenApiVersionFamily = '3.0' | '3.1' | '3.2';
+
+const latestPatch = {
+  '3.0': '3.0.4',
+  '3.1': '3.1.2',
+  '3.2': '3.2.1',
+} satisfies Record<OpenApiVersionFamily, OpenApiVersion>;
+
+export type OpenApiTargetVersion = OpenApiVersion | OpenApiVersionFamily;
 
 /** @internal */
-export function parseOpenApiVersion(versionOrDocument: string|Pick<OpenAPIObject, 'openapi'>): { major: number, minor: number, patch: number, family: string } {
-
-  // extract openapi version from parameter
-  const openapi = (typeof versionOrDocument === 'string' ? versionOrDocument : versionOrDocument?.openapi) || 'n/A';
-
-  // extract openapi version from document.openapi
-  const versionMatch = openapi?.match(/^(\d+)\.(\d+)(?:\.(\d+))?$/);
-  const version = versionMatch
-    ? {
-      major: Number(versionMatch[1]),
-      minor: Number(versionMatch[2]),
-      patch: versionMatch[3] !== undefined ? Number(versionMatch[3]) : 0,
-    }
-    : undefined;
-
-  // throw error if version is not found
-  if (!version) {
-    throw new Error(`Unable to parse OpenAPI version from '${openapi}'`);
+export function resolveOpenApiVersion(value: unknown, role: 'source' | 'target' = 'source'): { exact: OpenApiVersion; family: OpenApiVersionFamily; patch: number } {
+  if (
+    typeof value !== 'string' ||
+    !/^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:\.(?:0|[1-9]\d*))?$/.test(value) ||
+    value.trim() !== value ||
+    (role === 'source' && value.split('.').length !== 3)
+  ) {
+    throw new Error(`Malformed OpenAPI ${role} version: ${typeof value === 'string' ? JSON.stringify(value) : typeof value}.`);
   }
 
-  // return version
-  return {
-    ...version,
-    family: `${version.major}.${version.minor}.0`,
-  };
+  const exact = role === 'target' && Object.hasOwn(latestPatch, value) ? latestPatch[value as OpenApiVersionFamily] : value;
+  if (!Object.hasOwn(OPENAPI_VERSIONS, exact)) {
+    throw new Error(`Unsupported OpenAPI ${role} version: ${value}.`);
+  }
 
+  const [, minor, patch] = exact.split('.');
+  return {
+    exact: exact as OpenApiVersion,
+    family: `3.${minor}` as OpenApiVersionFamily,
+    patch: Number(patch),
+  };
+}
+
+/** @internal */
+export function parseOpenApiVersion(versionOrDocument: string | Pick<OpenAPIObject, 'openapi'>): { major: number; minor: number; patch: number; family: string } {
+  const resolved = typeof versionOrDocument === 'string' ? resolveOpenApiVersion(versionOrDocument, 'target') : resolveOpenApiVersion(versionOrDocument?.openapi);
+  return {
+    major: 3,
+    minor: Number(resolved.family.split('.')[1]),
+    patch: typeof versionOrDocument === 'string' && versionOrDocument === resolved.family ? 0 : resolved.patch,
+    family: `${resolved.family}.0`,
+  };
 }
 
 /** @internal */
 export function isOpenApiVersion(expectedVersion: string, document: OpenAPIObject): boolean {
-  const version = parseOpenApiVersion(document);
-  const expected = parseOpenApiVersion({ openapi: expectedVersion });
-  return version.major === expected.major && version.minor === expected.minor;
+  return (resolveOpenApiVersion(expectedVersion, 'target').family === resolveOpenApiVersion(document.openapi).family);
 }
 
 /** @internal */
 export function isOpenApiOperationBuiltIn(operation: string, version?: string): boolean {
-  const operationTransformed = operation.trim().toLowerCase();
-  const versionResolved = version ? parseOpenApiVersion({ openapi: version }) : undefined;
-  const allowedOperations = new Set(
-    versionResolved
-    ? OPENAPI_VERSIONS[versionResolved.family]?.allowedOperations || []
-    : Object.values(OPENAPI_VERSIONS).flat().map(_ => _.allowedOperations).flat()
+  const exact = version === undefined ? '3.2.0' : resolveOpenApiVersion(version, 'target').exact;
+  return OPENAPI_VERSIONS[exact].allowedOperations.includes(
+    operation.toLowerCase(),
   );
-  return allowedOperations.has(operationTransformed);
+}
+
+/** @internal Rejects family and patch downgrades. */
+export function assertForwardVersion(source: ReturnType<typeof resolveOpenApiVersion>, destination: ReturnType<typeof resolveOpenApiVersion>): void {
+  if (
+    source.family > destination.family ||
+    (source.family === destination.family && source.patch > destination.patch)
+  ) {
+    throw new Error(`Cannot convert OpenAPI ${source.exact} to ${destination.exact}: downgrade conversions are not supported.`);
+  }
 }

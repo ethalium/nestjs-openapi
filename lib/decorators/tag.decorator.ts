@@ -1,8 +1,8 @@
-import { createDecorator } from '../utils/decorator.utils';
-import type { IOpenApiTagMetadata } from '../interfaces/common.interface';
-import { extractObject, extractString } from '../utils/type.utils';
+import { createDecorator } from '../utils/decorator.utils.js';
+import type { IOpenApiTagMetadata } from '../interfaces/common.interface.js';
+import { extractObject, extractString } from '../utils/type.utils.js';
 import { ApiTags } from '@nestjs/swagger';
-import { DECORATORS } from '../openapi.constants';
+import { DECORATORS } from '../openapi.constants.js';
 
 export function OATags(...tags: Array<string|IOpenApiTagMetadata>) : ClassDecorator & MethodDecorator {
   return createDecorator<Array<string|IOpenApiTagMetadata>, IOpenApiTagMetadata[]>({

@@ -1,5 +1,5 @@
-import { createDecorator } from '../utils/decorator.utils';
-import { IOpenApiExtensionMetadata } from '../interfaces/extension.interface';
+import { createDecorator } from '../utils/decorator.utils.js';
+import { IOpenApiExtensionMetadata } from '../interfaces/extension.interface.js';
 import { ApiExtraModels } from '@nestjs/swagger';
 import { Type } from '@nestjs/common';
 
